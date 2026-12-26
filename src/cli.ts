@@ -69,6 +69,8 @@ async function run(): Promise<number> {
   if (to !== 'jpg' && to !== 'jpeg' && to !== 'png') throw new UsageError(`--to must be jpg or png, not "${to}".`);
   const quality = Number(values.quality) / 100;
   if (!(quality >= 0.01 && quality <= 1)) throw new UsageError('--quality must be a number from 1 to 100.');
+  // An unset shell variable gives an empty value, which would write to the current folder.
+  if (out?.trim() === '') throw new UsageError('--out needs a folder.');
   if (positionals.length === 0) throw new UsageError(`Name at least one photo or folder.\n\n${HELP}`);
 
   const photos = await expandFolders(positionals);

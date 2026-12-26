@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- An empty `--out` is now an error. Before, the results went to the current folder.
+
 ## 1.0.0
 
 First release.
