@@ -58,6 +58,6 @@ test('explains itself', async () => {
   assert.match((await heicify('-h')).stdout, /^Usage/);
   const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal((await heicify('-v')).stdout.trim(), version);
-  const wrong = [[], ['--what'], ['flag.heic', '-t', 'gif'], ['flag.heic', '-q', '0']];
+  const wrong = [[], ['--what'], ['flag.heic', '-t', 'gif'], ['flag.heic', '-q', '0'], ['flag.heic', '--out=']];
   for (const args of wrong) assert.equal((await heicify(...args)).code, 2, args.join(' '));
 });
